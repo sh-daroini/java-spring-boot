@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
+import org.springframework.context.annotation.Lazy;
 import spdasar.sp2.data.Bar;
 import spdasar.sp2.data.Foo;
 
@@ -11,6 +12,7 @@ import spdasar.sp2.data.Foo;
 @Configuration
 public class DependsOnConfiguration {
 
+  @Lazy
   @DependsOn({"bar"})
   @Bean
   public Foo foo() {
