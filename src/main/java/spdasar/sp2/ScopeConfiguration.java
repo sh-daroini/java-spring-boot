@@ -13,7 +13,7 @@ public class ScopeConfiguration {
   @Bean
   @Scope("prototype")
   public Foo foo() {
-    log.info("create -- ScopeConfiguration.foo()");
+    log.info("create scope");
     return new Foo();
   }
 }
