@@ -7,6 +7,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import spdasar.sp2.data.Connection;
+import spdasar.sp2.data.Server;
 
 public class LifeCycleTest {
   private ConfigurableApplicationContext applicationContext;
@@ -16,7 +17,7 @@ public class LifeCycleTest {
     applicationContext = new AnnotationConfigApplicationContext(LifeCycleConfiguration.class);
     applicationContext.registerShutdownHook();
   }
-//
+
 //  @AfterEach
 //  void tearDown() {
 //    applicationContext.close();
@@ -25,5 +26,10 @@ public class LifeCycleTest {
   @Test
   void testConnection() {
     Connection connection = applicationContext.getBean(Connection.class);
+  }
+
+  @Test
+  void testServer() {
+    Server server = applicationContext.getBean(Server.class);
   }
 }
