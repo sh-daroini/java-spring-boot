@@ -6,8 +6,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import spdasar.sp2.repository.CategoryRepository;
+import spdasar.sp2.repository.CustomerRepository;
 import spdasar.sp2.repository.ProductRepository;
 import spdasar.sp2.service.CategoryService;
+import spdasar.sp2.service.CustomerService;
 import spdasar.sp2.service.ProductService;
 
 public class ComponentTest {
@@ -41,5 +43,13 @@ public class ComponentTest {
     CategoryRepository categoryRepository = applicationContext.getBean(CategoryRepository.class);
 
     Assertions.assertSame(categoryRepository, categoryService.getCategoryRepository());
+  }
+
+  @Test
+  void testFieldDI() {
+    CustomerService customerService = applicationContext.getBean(CustomerService.class);
+    CustomerRepository customerRepository = applicationContext.getBean(CustomerRepository.class);
+
+    Assertions.assertSame(customerRepository, customerService.getCustomerRepository());
   }
 }
