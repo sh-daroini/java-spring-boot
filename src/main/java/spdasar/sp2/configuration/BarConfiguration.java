@@ -1,9 +1,8 @@
-package spdasar.sp2;
+package spdasar.sp2.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import spdasar.sp2.data.Bar;
-import spdasar.sp2.data.Foo;
 
 @Configuration
 public class BarConfiguration {
